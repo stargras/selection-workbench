@@ -1,0 +1,118 @@
+.selection-workbench .studio-frame .scheduled-collection {
+  max-width: 1080px;
+  margin-inline: auto;
+  gap: 16px;
+  padding: clamp(16px, 2.4vw, 24px);
+  border-color: var(--line);
+  background: var(--white);
+}
+
+.scheduled-collection :is(h2, h3, p, dl, dd) { margin: 0; }
+.scheduled-collection p, .scheduled-collection dd { overflow-wrap: anywhere; }
+.scheduled-collection .schedule-header,
+.scheduled-collection .schedule-card-heading,
+.scheduled-collection .schedule-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+}
+
+.scheduled-collection .schedule-header-title { display: flex; align-items: center; gap: 12px; }
+.scheduled-collection .schedule-header-title h2 { font-size: 20px; color: var(--ink); }
+.scheduled-collection .schedule-icon {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  flex: none;
+  border-radius: 8px;
+  background: #edf4ff;
+  color: var(--studio-blue);
+}
+.scheduled-collection .schedule-icon svg { width: 23px; height: 23px; }
+.scheduled-collection .schedule-state, .scheduled-collection .schedule-zone {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 8px;
+  border-radius: 8px;
+  background: #eef2f6;
+  color: #405570;
+  font-size: 12px;
+  font-weight: 600;
+}
+.scheduled-collection .schedule-state[data-enabled='true'] { background: #e4f3eb; color: #215b3b; }
+.scheduled-collection .schedule-form { display: grid; gap: 16px; min-width: 0; }
+.scheduled-collection .schedule-overview {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 310px), 1fr));
+  gap: 16px;
+  min-width: 0;
+}
+.scheduled-collection .schedule-card {
+  display: grid;
+  align-content: start;
+  gap: 12px;
+  min-width: 0;
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--white);
+}
+.scheduled-collection .schedule-clock { background: #f5f8fd; }
+.scheduled-collection .schedule-card-heading h3 {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 650;
+}
+.scheduled-collection .schedule-card-heading svg { width: 16px; height: 16px; color: var(--studio-blue); }
+.scheduled-collection .schedule-clock-parts {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: 8px;
+  max-width: 340px;
+}
+.scheduled-collection :is(.schedule-time-part, .schedule-select) {
+  width: 100%;
+  min-width: 0;
+  min-height: var(--studio-control-height);
+  border: 1px solid var(--studio-control-border);
+  border-radius: 8px;
+  background: var(--white);
+  color: var(--ink);
+}
+.scheduled-collection .schedule-time-part { height: 54px; padding-inline: clamp(6px, 2vw, 12px); }
+.scheduled-collection .schedule-time-number { font-size: 26px; line-height: 1; font-weight: 650; font-variant-numeric: tabular-nums; }
+.scheduled-collection .schedule-time-unit, .scheduled-collection .schedule-clock-colon { color: #546881; }
+.scheduled-collection .schedule-clock-colon { font-size: 23px; font-weight: 650; }
+.scheduled-collection .schedule-presets,
+.scheduled-collection .schedule-footer-status,
+.scheduled-collection .schedule-footer-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.scheduled-collection .schedule-presets button { min-width: 56px; font-variant-numeric: tabular-nums; }
+.scheduled-collection .schedule-presets button[aria-pressed='true'] {
+  border-color: #a6c2ef;
+  background: #e7efff;
+  color: #224d83;
+}
+.scheduled-collection .schedule-run-details { display: grid; gap: 8px; }
+.scheduled-collection .schedule-run-details > div {
+  display: grid;
+  align-items: baseline;
+  grid-template-columns: 70px minmax(0, 1fr);
+  gap: 8px;
+  padding-block: 6px;
+  border-bottom: 1px solid var(--line);
+}
+.scheduled-collection .schedule-run-details dt,
+.scheduled-collection .schedule-field label { color: var(--muted); font-size: 12px; font-weight: 600; }
+.scheduled-collection .schedule-run-details dd { color: var(--ink); font-size: 14px; }
+.scheduled-collection .schedule-scope-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.scheduled-collection .schedule-field { display: grid; align-content: start; gap: 6px; min-width: 0; }
+.scheduled-collection .schedule-category-field { position: relative; grid-column: 1 / -1; }
+.scheduled-collection .schedule-category-field .category-picker-popup { top: calc(100% + 4px); }
+.scheduled-collection .schedule-footer { border-top: 1px solid var(--line); padding-top: 12px; }

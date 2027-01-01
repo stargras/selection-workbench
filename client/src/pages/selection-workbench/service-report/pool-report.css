@@ -1,0 +1,86 @@
+.rec-report-dialog .pool-report-evidence {
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: var(--paper);
+  color: var(--ink);
+  font-size: 12px;
+}
+.rec-report-dialog .pool-report-evidence summary { cursor: pointer; font-weight: 650; }
+.rec-report-dialog .pool-report-evidence ul { margin: 4px 0 0; padding-inline-start: 19px; }
+.rec-report-dialog .pool-report-confirm,
+.rec-report-dialog .pool-report-module {
+  padding: 16px clamp(12px, 3vw, 30px);
+  overflow-wrap: anywhere;
+}
+.rec-report-dialog .pool-report-confirm h3,
+.rec-report-dialog .pool-report-module-head h3 {
+  margin: 0;
+  font-size: 18px;
+}
+.rec-report-dialog .pool-report-confirm p,
+.rec-report-dialog .pool-report-module-head p {
+  margin: 8px 0 0;
+  color: var(--muted);
+  font-size: 14px;
+}
+.rec-report-dialog .pool-report-confirm-actions,
+.rec-report-dialog .pool-report-ai-status {
+.rec-report-dialog .pool-report-confirm-items { margin-top: 12px; }
+.rec-report-dialog .pool-report-confirm-items summary { cursor: pointer; }
+.rec-report-dialog .pool-report-confirm-items ol { max-height: 220px; overflow-y: auto; padding-inline-start: 24px; }
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+  margin-top: 16px;
+}
+.rec-report-dialog .pool-report-module-head { margin-bottom: 16px; }
+.rec-report-dialog .pool-report-basis {
+  padding: 12px 16px;
+  margin-bottom: 16px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--paper);
+}
+.rec-report-dialog .pool-report-basis summary { cursor: pointer; font-weight: 650; }
+.rec-report-dialog .pool-report-basis p { margin: 8px 0; color: var(--muted); }
+.rec-report-dialog .pool-report-rule-items { display: grid; gap: 8px; }
+.rec-report-dialog .pool-report-rule-items ul { padding-inline-start: 24px; margin: 6px 0; }
+.rec-report-dialog .pool-report-ai {
+  border-top: 1px solid var(--line);
+  background: var(--paper);
+}
+.rec-report-dialog .pool-report-ai-summary,
+.rec-report-dialog .pool-report-ai-idea {
+  display: grid;
+  gap: 8px;
+  padding: 16px;
+  margin-block: 8px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--white);
+}
+.rec-report-dialog .pool-report-ai h4,
+.rec-report-dialog .pool-report-ai h5,
+.rec-report-dialog .pool-report-ai p,
+.rec-report-dialog .pool-report-ai dd { margin: 0; }
+.rec-report-dialog .pool-report-module-head p { margin-top: 8px; }
+.rec-report-dialog .pool-report-ai h4 { font-size: 16px; }
+.rec-report-dialog .pool-report-ai h5 { font-size: 14px; }
+.rec-report-dialog .pool-report-ai-topic { margin-top: 24px; }
+.rec-report-dialog .pool-report-related { color: var(--muted); font-size: 12px; }
+.rec-report-dialog .pool-report-ai dl { display: grid; gap: 8px; margin: 0; }
+.rec-report-dialog .pool-report-ai dl > div {
+  display: grid;
+  gap: 4px 16px;
+  grid-template-columns: minmax(80px, auto) minmax(0, 1fr);
+}
+.rec-report-dialog .pool-report-ai dt { font-weight: 650; }
+.rec-report-dialog .pool-report-ai dd,
+.rec-report-dialog .pool-report-ai-summary p { white-space: pre-line; }
+@media (max-width: 600px) {
+  .rec-report-dialog .pool-report-ai dl > div { grid-template-columns: minmax(0, 1fr); }
+}
+@media print {
+  .rec-report-dialog .pool-report-ai-idea { break-inside: avoid; }
+}

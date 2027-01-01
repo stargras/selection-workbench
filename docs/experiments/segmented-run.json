@@ -1,0 +1,125 @@
+{
+  "kind": "offline-candidate-not-default",
+  "startedAt": "2027-01-01T08:45:02.932Z",
+  "model": "qwen2.5vl:7b",
+  "modelDigest": "5ced39dfa4bac325dc183dd1e4febaa1c46b3ea28bce48896c8e69c1e79611cc",
+  "caseLimit": 3,
+  "perCaseCallLimit": 6,
+  "operatorVotes": 0,
+  "cases": [
+    {
+      "id": "desk",
+      "calls": [
+        {
+          "topic": "opportunity",
+          "http": 201,
+          "durationMs": 51715
+        },
+        {
+          "topic": "audience",
+          "http": 201,
+          "durationMs": 39987
+        },
+        {
+          "topic": "portfolio",
+          "http": 201,
+          "durationMs": 37221
+        },
+        {
+          "topic": "countercase",
+          "http": 201,
+          "durationMs": 36421
+        },
+        {
+          "topic": "tests",
+          "http": 201,
+          "durationMs": 34249
+        },
+        {
+          "topic": "decision",
+          "http": 201,
+          "durationMs": 37899
+        }
+      ],
+      "status": "failed",
+      "reason": "AI 分析未核对待补指标，请重试。",
+      "durationMs": 237492
+    },
+    {
+      "id": "unknown",
+      "calls": [
+        {
+          "topic": "opportunity",
+          "http": 201,
+          "durationMs": 42706
+        },
+        {
+          "topic": "audience",
+          "http": 201,
+          "durationMs": 29352
+        },
+        {
+          "topic": "portfolio",
+          "http": 201,
+          "durationMs": 32707
+        },
+        {
+          "topic": "countercase",
+          "http": 201,
+          "durationMs": 25345
+        },
+        {
+          "topic": "tests",
+          "http": 201,
+          "durationMs": 34047
+        },
+        {
+          "topic": "decision",
+          "http": 201,
+          "durationMs": 31912
+        }
+      ],
+      "status": "failed",
+      "reason": "AI 分析未核对待补指标，请重试。",
+      "durationMs": 196069
+    },
+    {
+      "id": "overlap",
+      "calls": [
+        {
+          "topic": "opportunity",
+          "http": 201,
+          "durationMs": 45318
+        },
+        {
+          "topic": "audience",
+          "http": 201,
+          "durationMs": 39605
+        },
+        {
+          "topic": "portfolio",
+          "http": 201,
+          "durationMs": 35623
+        },
+        {
+          "topic": "countercase",
+          "http": 201,
+          "durationMs": 40402
+        },
+        {
+          "topic": "tests",
+          "http": 201,
+          "durationMs": 44746
+        },
+        {
+          "topic": "decision",
+          "http": 201,
+          "durationMs": 38574
+        }
+      ],
+      "status": "failed",
+      "reason": "AI 分析未核对待补指标，请重试。",
+      "durationMs": 244268
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+[
+  {"id":"E01","basis":"observation","references":["P1.gmv"],"expected":"pass"},
+  {"id":"E02","basis":"observation","references":["P3.gmv"],"expected":"reject"},
+  {"id":"E03","basis":"comparison","references":["P1.gmv","P2.gmv"],"expected":"pass"},
+  {"id":"E04","basis":"comparison","references":["P1.gmv","P2.rank"],"expected":"reject"},
+  {"id":"E05","basis":"gap","references":["P1.qty"],"expected":"pass"},
+  {"id":"E06","basis":"gap","references":["P1.gmv"],"expected":"reject"},
+  {"id":"E07","basis":"observation","references":["P1.gmv","P1.qty"],"expected":"pass","roles":["observed","missing"],"support":[true,false],"values":["100–200",null]},
+  {"id":"E08","basis":"gap","references":["P1.gmv","P1.qty"],"expected":"pass","roles":["observed","missing"],"support":[false,true]},
+  {"id":"E09","basis":"comparison","references":["P2.gmv","P1.qty","P1.gmv","P1.rank"],"expected":"pass","roles":["comparison","missing","comparison","observed"],"support":[true,false,true,false],"partners":[["P1.gmv"],[],["P2.gmv"],[]]},
+  {"id":"E10","basis":"comparison","references":["P1.gmv","P1.gmv"],"expected":"reject","roles":["observed","observed"],"support":[false,false],"partners":[[],[]]},
+  {"id":"E11","basis":"observation","references":["P1.gmv","P3.gmv","P1.bogus"],"expected":"reject","roles":["observed","unknown","unknown"],"support":[true,false,false],"values":["100–200",null,null]},
+  {"id":"E12","basis":"observation","references":["P1.qty"],"expected":"reject","roles":["missing"],"support":[false]}
+]

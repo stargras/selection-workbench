@@ -1,0 +1,308 @@
+/* 新版「连接罗盘店铺」区域：仅作用于本页面板，不覆盖全局主题。 */
+.selection-workbench .shop-browser {
+  display: grid;
+  gap: 16px;
+  margin: 24px 0 4px;
+  padding: 16px;
+  border: 1px solid #e3e9e3;
+  border-radius: 8px;
+  background: #fffefa;
+}
+
+.selection-workbench .shop-browser-head h3 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 650;
+  color: var(--forest);
+}
+
+.selection-workbench .shop-browser-body {
+  display: grid;
+  gap: 16px;
+}
+
+.selection-workbench .shop-browser-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.selection-workbench .shop-browser-directory {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.selection-workbench .shop-browser-directory .note { flex-basis: 100%; }
+
+.selection-workbench .shop-browser-actions .subtle {
+  font-size: 12px;
+}
+
+.selection-workbench .shop-browser [data-slot='button'] {
+  border-radius: 8px;
+  font-size: 14px;
+}
+
+.selection-workbench .shop-browser [data-slot='button']:disabled {
+  opacity: 0.55;
+}
+
+.selection-workbench .shop-browser-status {
+  display: grid;
+  gap: 8px;
+  padding: 16px;
+  border: 1px solid #e3e9e3;
+  border-radius: 8px;
+  background: #fbfcf7;
+}
+
+.selection-workbench .shop-browser-state {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--ink);
+}
+
+.selection-workbench .shop-browser-facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 8px 16px;
+  margin: 0;
+}
+
+.selection-workbench .shop-browser-facts dt {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.selection-workbench .shop-browser-facts dd {
+  margin: 2px 0 0;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+
+.selection-workbench .shop-browser-upgrade {
+  display: grid;
+  gap: 8px;
+  padding: 16px;
+  border: 1px solid #d9a98c;
+  border-radius: 8px;
+  background: var(--warn-bg);
+}
+
+.selection-workbench .shop-browser-upgrade p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--warning);
+}
+
+.selection-workbench .shop-browser-upgrade .subtle {
+  font-size: 12px;
+  color: var(--warning);
+}
+
+.selection-workbench .shop-browser-done {
+  display: grid;
+  gap: 8px;
+  justify-items: start;
+  padding: 16px;
+  border: 1px solid #cfe0d2;
+  border-radius: 8px;
+  background: var(--soft);
+}
+
+.selection-workbench .shop-browser-done p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--forest);
+}
+
+.selection-workbench .shop-browser-form {
+  display: grid;
+  gap: 8px;
+  padding-top: 16px;
+  border-top: 1px solid #e3e9e3;
+}
+
+.selection-workbench .shop-browser-fields {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.selection-workbench .shop-browser-field {
+  display: grid;
+  gap: 8px;
+  flex: 1 1 200px;
+  min-width: 0;
+}
+
+.selection-workbench .shop-browser-field [data-slot='form-label'] {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.selection-workbench .shop-browser-field [data-slot='form-message'] {
+  font-size: 12px;
+}
+
+.selection-workbench .shop-browser-form input,
+.selection-workbench .shop-browser-form select {
+  border-radius: 8px;
+  border-color: #d5ddd6;
+  background: #fffefa;
+  font-size: 14px;
+}
+
+.selection-workbench .shop-browser-form select {
+  width: 100%;
+  min-height: 36px;
+  padding: 0 10px;
+  border-style: solid;
+  border-width: 1px;
+}
+
+.selection-workbench .shop-browser-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (max-width: 680px) {
+  .selection-workbench .shop-browser-fields {
+    flex-direction: column;
+  }
+}
+
+@media (max-width: 480px) {
+  .selection-workbench .shop-browser-actions {
+    align-items: stretch;
+  }
+
+  .selection-workbench .shop-browser-actions [data-slot='button'] {
+    flex: 1 1 auto;
+  }
+}
+
+.selection-workbench .collector-flow {
+  display: grid;
+  gap: 0;
+  min-width: 0;
+  margin: 0 0 16px;
+  padding: 16px;
+  border-color: var(--line);
+  background: #fff;
+  scroll-margin-top: 12px;
+}
+
+.collector-flow-header,
+.collector-setup-status {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+}
+.collector-flow-header { margin-bottom: 8px; }
+.collector-flow-header h2 { margin: 0; font-size: 18px; color: var(--ink); }
+.selection-workbench .studio-frame .collector-setup {
+  max-width: 880px;
+  margin-inline: auto;
+  border-color: var(--line);
+  background: var(--white);
+}
+.collector-setup-steps {
+  margin: 0;
+  padding-inline-start: 24px;
+  list-style-type: decimal;
+}
+.collector-setup-steps > li { padding: 16px 0; border-top: 1px solid var(--line); }
+.collector-setup-steps > li::marker { color: var(--studio-blue); font-weight: 650; }
+.collector-setup-steps h3, .collector-setup-steps h4 { margin: 0; }
+.collector-setup-steps p { margin: 4px 0 0; color: var(--muted); overflow-wrap: anywhere; }
+.selection-workbench .collector-setup-steps .collector-connect-actions { margin-top: 8px; }
+.collector-setup-platforms {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin-block: 8px;
+}
+.collector-setup-platforms > div { padding: 8px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--paper); }
+.collector-setup-platforms code { color: var(--ink); }
+
+.selection-workbench .collector-flow .collector-flow-step {
+  display: grid;
+  grid-template-columns: minmax(0, 210px) minmax(0, 1fr);
+  align-items: center;
+  gap: 8px 16px;
+  min-width: 0;
+  margin: 0;
+  padding: 8px 0;
+  border: 0;
+  border-top: 1px solid var(--line);
+  border-radius: 0;
+  background: transparent;
+}
+
+.collector-flow-heading { display: grid; gap: 2px; min-width: 0; }
+.collector-flow-heading h3 { margin: 0; font-size: 14px; font-weight: 650; color: var(--ink); }
+.collector-flow-status, .collector-flow .collector-conn-text { font-size: 12px; color: var(--muted); overflow-wrap: anywhere; }
+.collector-flow-step > .note, .collector-flow-step > .collector-recovery, .collector-flow #shop-browser-settings { grid-column: 1 / -1; min-width: 0; }
+.collector-flow .collector-recovery:not(:has(button:not([hidden]), .note:not(:empty))),
+.collector-flow .collector-recovery .controls:not(:has(button:not([hidden]))),
+.collector-flow .note:empty { display: none; }
+.collector-flow .shop-browser-form { padding-top: 8px; }
+.selection-workbench .collector-flow .collector-connect-actions { margin: 0; }
+.selection-workbench .collector-flow .collector-platform-field { width: auto; margin: 0; }
+.collector-flow .collector-platform-field label { color: var(--muted); font-size: 12px; font-weight: 600; }
+.collector-flow .collector-platform-field select { min-width: 108px; }
+.collector-flow .shop-browser-field { align-content: start; }
+.studio-frame .collector-flow :is(.collector-platform-field select, .shop-browser-field select, .shop-browser-field input) {
+  min-height: var(--studio-control-height);
+  height: auto;
+  padding: 7px 12px;
+  border: 1px solid var(--studio-control-border);
+  border-radius: 8px;
+  background: var(--white);
+  box-shadow: none;
+  color: #33465f;
+  font-size: 14px;
+  line-height: 1.4;
+}
+.studio-frame .collector-flow :is(.collector-platform-field select, .shop-browser-field select, .shop-browser-field input):focus-visible {
+  outline: 2px solid var(--studio-blue);
+  outline-offset: 2px;
+}
+.studio-frame .collector-flow :is(.shop-browser-field select, .shop-browser-field input):disabled {
+  opacity: 1;
+  background: var(--paper);
+  border-color: var(--line);
+  color: #607186;
+}
+.studio-frame .collector-flow .category-picker-trigger { justify-content: space-between; }
+.collector-flow-import { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding-top: 8px; border-top: 1px solid var(--line); }
+.collector-flow-import .file-status { margin: 0; overflow-wrap: anywhere; }
+.selection-workbench .collector-flow > .collector-form { margin-top: 2px; }
+
+@media (max-width: 760px) {
+  .selection-workbench .collector-flow .collector-flow-step { grid-template-columns: minmax(0, 1fr); }
+  .collector-flow .collector-platform-field { flex-basis: auto; }
+}
+
+@media (max-width: 560px) {
+  .collector-setup-platforms { grid-template-columns: minmax(0, 1fr); }
+}

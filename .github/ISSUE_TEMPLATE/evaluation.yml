@@ -1,0 +1,22 @@
+name: 改进一条评测用例
+description: 只提交可以公开的虚构或获准改写的样例，不提交真实店铺信息或原始报告
+title: "[Eval] "
+body:
+  - type: dropdown
+    id: source
+    attributes:
+      label: 用例来源
+      options: ["离线构造", "已有失败用例的变体", "已获准并去标识的运营反馈"]
+    validations: {required: true}
+  - type: textarea
+    id: example
+    attributes:
+      label: 最小输入、实际与期望
+      description: 指明窗口、字段、假设和复现步骤。请勿附上真实账号、原始业务文件或运行日志。
+    validations: {required: true}
+  - type: textarea
+    id: criterion
+    attributes:
+      label: 什么证据能改变判定？
+      description: 硬错误说明哪条不变量应阻断；偏好问题说明选择、理由、分歧和验证成本。未知可填待核。
+    validations: {required: true}

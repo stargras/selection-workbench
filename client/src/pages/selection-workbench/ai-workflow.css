@@ -1,0 +1,304 @@
+/* Local styles only. Inherit the current workbench fonts, colors and buttons. */
+.ai-workflow {
+  margin: 16px 0 24px;
+  padding: 16px;
+  background: #fff;
+  border: 1px solid #dce3df;
+  border-radius: 12px;
+  font-size: 14px;
+  line-height: 1.6;
+}
+.ai-workflow-heading,
+.ai-workflow-result-heading,
+.ai-workflow-card-heading,
+.ai-workflow-selection-bar,
+.ai-workflow-status,
+.ai-workflow-query-actions,
+.ai-workflow-empty {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+}
+.ai-workflow h2 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  font-size: 18px;
+}
+.ai-workflow h2 svg {
+  width: 20px;
+  height: 20px;
+}
+.ai-workflow-batch {
+  display: block;
+  margin-top: 8px;
+  font-size: 12px;
+  opacity: 0.7;
+  overflow-wrap: anywhere;
+}
+.ai-workflow-toolbar,
+.ai-workflow-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.ai-workflow-result-heading {
+  margin: 24px 0 16px;
+}
+.ai-workflow-result-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+  margin-bottom: 16px;
+}
+.ai-workflow-decision-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.rec-workspace .ai-workflow-decision-tabs button {
+  border: 1px solid #e0e6e2;
+}
+.rec-workspace .ai-workflow-decision-tabs button[aria-selected='true'] {
+  border-color: currentColor;
+  font-weight: 600;
+  background: #f3f6f4;
+}
+.ai-workflow-decision-tabs span {
+  margin-left: 4px;
+  font-variant-numeric: tabular-nums;
+  opacity: 0.65;
+}
+.ai-workflow-calls {
+  font-size: 12px;
+  opacity: 0.65;
+  font-variant-numeric: tabular-nums;
+}
+.ai-workflow-cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+.ai-workflow-card {
+  min-width: 0;
+  border: 1px solid #e0e6e2;
+  border-radius: 10px;
+  overflow: hidden;
+}
+.ai-workflow-card-heading {
+  padding: 8px 16px;
+  border-bottom: 1px solid #e0e6e2;
+  background: #f7f9f8;
+}
+.ai-workflow-pick {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+}
+.ai-workflow-pick label {
+  cursor: pointer;
+}
+.ai-workflow-decision {
+  font-size: 12px;
+}
+.ai-workflow-card[data-decision='暂缓'] .ai-workflow-decision {
+  color: #875f42;
+}
+.ai-workflow-card[data-decision='继续观察'] .ai-workflow-decision {
+  color: #646c72;
+}
+.rec-workspace .ai-workflow-card .rec-product {
+  border: 0;
+  border-radius: 0;
+  margin: 0;
+  box-shadow: none;
+}
+.ai-workflow-judgment {
+  display: grid;
+  gap: 16px;
+  min-width: 0;
+  padding: 16px 0 0;
+  overflow-wrap: anywhere;
+}
+.ai-workflow-judgment p {
+  margin: 0;
+}
+.ai-workflow-score {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+}
+.ai-workflow-score summary strong {
+  font-size: 18px;
+  margin: 0 4px;
+}
+.ai-workflow-score span {
+  opacity: 0.65;
+}
+.ai-workflow-score dl,
+.ai-workflow-lenses {
+  margin: 8px 0;
+  font-size: 12px;
+}
+.ai-workflow-score dd,
+.ai-workflow-lenses dd {
+  margin: 0 0 8px;
+  opacity: 0.75;
+}
+.ai-workflow-lenses dt {
+  font-weight: 600;
+}
+.ai-workflow-evidence {
+  font-size: 12px;
+}
+.ai-workflow-evidence summary,
+.ai-workflow-score summary,
+.ai-workflow-past summary {
+  cursor: pointer;
+}
+.ai-workflow-evidence ul {
+  padding-left: 18px;
+  margin: 8px 0;
+}
+.ai-workflow-next {
+  display: flex;
+  gap: 8px;
+}
+.ai-workflow-next strong {
+  white-space: nowrap;
+}
+.ai-workflow-inquiry {
+  padding: 16px;
+  border: 1px solid #e0e6e2;
+  border-radius: 8px;
+  white-space: pre-wrap;
+}
+.ai-workflow-inquiry p {
+  margin: 0 0 8px;
+}
+.ai-workflow-selection-bar {
+  margin-top: 16px;
+  padding: 16px 0;
+  border-top: 1px solid #e0e6e2;
+}
+.ai-workflow-selection-bar strong {
+  font-variant-numeric: tabular-nums;
+}
+.ai-workflow-query {
+  margin-top: 16px;
+}
+.rec-workspace .ai-workflow-query textarea {
+  min-height: 72px;
+  padding: 12px 16px;
+  border-color: #cfd9d3;
+  border-radius: 8px;
+  background: #fff;
+  color: inherit;
+  font-size: 14px;
+  resize: vertical;
+}
+.ai-workflow-query-actions {
+  justify-content: flex-end;
+  margin-top: 8px;
+}
+.ai-workflow-query textarea:focus-visible,
+.ai-workflow button:focus-visible,
+.ai-workflow [role='checkbox']:focus-visible,
+.ai-workflow summary:focus-visible,
+.ai-workflow-manual summary:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+.ai-workflow-status {
+  margin-top: 16px;
+  padding: 8px 0;
+}
+.ai-workflow-message {
+  margin: 8px 0 16px;
+  font-size: 12px;
+  opacity: 0.8;
+  overflow-wrap: anywhere;
+}
+.ai-workflow-error {
+  color: #a83838;
+  overflow-wrap: anywhere;
+}
+.ai-workflow-directions {
+  margin: 0 0 16px;
+  padding-left: 18px;
+  font-size: 12px;
+}
+.ai-workflow-empty {
+  justify-content: flex-start;
+  margin: 16px 0 0;
+  font-size: 14px;
+}
+.ai-workflow-past {
+  margin-top: 16px;
+  font-size: 12px;
+}
+.ai-workflow-past > div {
+  padding: 8px 0;
+  border-bottom: 1px solid #e0e6e2;
+}
+.ai-workflow-manual {
+  margin: 16px 0;
+  font-size: 14px;
+}
+.ai-workflow-manual > summary {
+  padding: 8px 0;
+  cursor: pointer;
+  font-weight: 600;
+}
+.ai-workflow-waiting {
+  margin-top: 16px;
+}
+.ai-workflow-skeleton {
+  display: grid;
+  gap: 16px;
+  padding: 16px;
+}
+.ai-workflow-skeleton-head {
+  display: grid;
+  grid-template-columns: 64px minmax(0, 1fr);
+  gap: 16px;
+  align-items: start;
+}
+.ai-workflow-skeleton-head > div {
+  display: grid;
+  gap: 8px;
+}
+@media (max-width: 760px) {
+  .ai-workflow-cards {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .ai-workflow-heading {
+    align-items: flex-start;
+  }
+}
+@media (max-width: 400px) {
+  .ai-workflow {
+    padding: 16px 8px;
+  }
+  .ai-workflow-card-heading {
+    padding: 8px;
+  }
+  .ai-workflow-judgment {
+    padding: 8px 0 0;
+  }
+  .ai-workflow-selection-bar .ai-workflow-actions {
+    width: 100%;
+  }
+  .ai-workflow-selection-bar button {
+    flex: 1 1 auto;
+  }
+}

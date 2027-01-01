@@ -1,0 +1,5 @@
+[
+  {"id":"desk","question":"在不追加库存的前提下，下一步先验证哪件事？","window":"week","category":"收纳","products":[{"name":"虚构桌面收纳盒","gmv":[100,200],"qty":null,"clicks":[40,60]},{"name":"虚构桌面挂架","gmv":[60,120],"qty":null,"clicks":[30,45]}]},
+  {"id":"unknown","question":"能不能根据这次记录决定补货？不足时给出最低成本的下一步。","window":"week","category":"清洁","products":[{"name":"虚构旅行洗漱袋","gmv":null,"qty":null,"clicks":null}]},
+  {"id":"overlap","question":"两款区间重叠，现在能确定优先级吗？","window":"week","category":"厨房","products":[{"name":"虚构厨房置物架","gmv":[90,180],"qty":[3,7],"clicks":null},{"name":"虚构台面分隔架","gmv":[100,200],"qty":[4,8],"clicks":null}]}
+]

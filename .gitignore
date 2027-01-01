@@ -1,0 +1,15 @@
+node_modules/
+dist/
+.runtime/
+*.timing.json
+compass-browser/
+*.sqlite*
+*.log
+.env
+.env.*
+!.env.example
+coverage/
+.DS_Store
+*.tsbuildinfo
+playwright-report/
+test-results/

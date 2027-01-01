@@ -1,0 +1,25 @@
+[Unit]
+Description=Selection Workbench local HTTP service
+After=network.target
+
+[Service]
+Type=simple
+User=selection-workbench
+Group=selection-workbench
+WorkingDirectory=/opt/selection-workbench
+Environment=PATH=/opt/node24/bin:/usr/local/bin:/usr/bin:/bin
+Environment=WORKBENCH_DATA_DIR=/var/lib/selection-workbench
+Environment=WORKBENCH_PORT=4173
+ExecStart=/usr/bin/env node --env-file=/etc/selection-workbench.env dist/api/server/main.js
+StateDirectory=selection-workbench
+StateDirectoryMode=0700
+UMask=0077
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=yes
+Restart=on-failure
+RestartSec=5s
+
+[Install]
+WantedBy=multi-user.target

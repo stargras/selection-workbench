@@ -1,0 +1,87 @@
+{
+  "startedAt": "2027-01-01T08:57:35.890Z",
+  "model": "qwen2.5vl:7b",
+  "modelDigest": "5ced39dfa4bac325dc183dd1e4febaa1c46b3ea28bce48896c8e69c1e79611cc",
+  "operatorVotes": 0,
+  "source": "one new synthetic case; diagnostic only",
+  "cases": [
+    {
+      "id": "cable",
+      "question": "两款桌面理线用品只有一次观测。哪些验证值得先做，什么情况应暂缓？",
+      "facts": [
+        {
+          "ref": "P1",
+          "category": "办公",
+          "comparisonGroup": "G1",
+          "window": "近7天",
+          "begin": "2026-12-01",
+          "end": "2026-12-07",
+          "facts": {
+            "product": "虚构桌面理线夹",
+            "price": null,
+            "gmv": "80–150 元",
+            "qty": null,
+            "clicks": "18–26 次",
+            "rank": "1",
+            "rankChange": null,
+            "videos": null
+          }
+        },
+        {
+          "ref": "P2",
+          "category": "办公",
+          "comparisonGroup": "G1",
+          "window": "近7天",
+          "begin": "2026-12-01",
+          "end": "2026-12-07",
+          "facts": {
+            "product": "虚构理线绑带",
+            "price": null,
+            "gmv": "75–130 元",
+            "qty": "2–6 件",
+            "clicks": null,
+            "rank": "2",
+            "rankChange": null,
+            "videos": null
+          }
+        }
+      ],
+      "rules": {
+        "scope": "固定虚构样例；仅一次滚动七日观测。",
+        "items": [
+          {
+            "name": "虚构桌面理线夹",
+            "rules": [
+              "入池来源：按规则浏览后人工勾选。",
+              "入池窗口：近7天；实际统计起止：2026-12-01 至 2026-12-07。",
+              "入池参考：近7天，按GMV降序；该品GMV为80–150 元，排序使用区间下界。"
+            ]
+          },
+          {
+            "name": "虚构理线绑带",
+            "rules": [
+              "入池来源：按规则浏览后人工勾选。",
+              "入池窗口：近7天；实际统计起止：2026-12-01 至 2026-12-07。",
+              "入池参考：近7天，按GMV降序；该品GMV为75–130 元，排序使用区间下界。"
+            ]
+          }
+        ]
+      },
+      "baseline": {
+        "decision": "虚构桌面理线夹：入池来源：按规则浏览后人工勾选。 入池窗口：近7天；实际统计起止：2026-12-01 至 2026-12-07。 入池参考：近7天，按GMV降序；该品GMV为80–150 元，排序使用区间下界。\n虚构理线绑带：入池来源：按规则浏览后人工勾选。 入池窗口：近7天；实际统计起止：2026-12-01 至 2026-12-07。 入池参考：近7天，按GMV降序；该品GMV为75–130 元，排序使用区间下界。",
+        "check": "P1 · 近7天 · 支付金额：80–150 元；件数：未提供。\nP2 · 近7天 · 支付金额：75–130 元；件数：2–6 件。",
+        "stop": "仅记录本次入池依据，不据一次观测推断趋势或自动补货。"
+      },
+      "productionReport": {
+        "status": "failed",
+        "reason": "本机模型网关 HTTP 502",
+        "calls": [
+          {
+            "http": 502,
+            "durationMs": 80124
+          }
+        ]
+      }
+    }
+  ]
+}

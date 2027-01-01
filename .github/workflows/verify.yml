@@ -1,0 +1,91 @@
+name: Workbench verification
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, edited]
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  scope:
+    runs-on: ubuntu-latest
+    outputs:
+      level: ${{ steps.plan.outputs.level }}
+      governance: ${{ steps.plan.outputs.governance }}
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 0, persist-credentials: false}
+      - id: plan
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+        run: |
+          echo "level=$(node scripts/impact.mjs "$BASE")" >> "$GITHUB_OUTPUT"
+          echo "governance=$(node scripts/impact.mjs "$BASE" --governance)" >> "$GITHUB_OUTPUT"
+      - run: node scripts/audit.mjs
+  contract:
+    needs: scope
+    if: github.event_name == 'pull_request' && needs.scope.outputs.governance == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: actions/setup-node@v4
+        with: {node-version-file: .nvmrc}
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - run: node scripts/check-contract.mjs
+  style:
+    needs: scope
+    if: needs.scope.outputs.level == 'style'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: actions/setup-node@v4
+        with: {node-version-file: .nvmrc}
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - run: npm run build
+      - run: npx --no-install playwright-core install chromium --only-shell --with-deps
+      - run: node scripts/style-smoke.mjs
+  evidence:
+    needs: scope
+    if: needs.scope.outputs.level == 'evidence'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: actions/setup-node@v4
+        with: {node-version-file: .nvmrc}
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - run: npm run typecheck
+      - run: npm run review
+      - run: npm run review:protocols
+  container:
+    needs: scope
+    if: needs.scope.outputs.level == 'full'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: actions/setup-node@v4
+        with: {node-version-file: .nvmrc}
+      - run: npm run test:container
+  full:
+    needs: scope
+    if: needs.scope.outputs.level == 'full'
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: actions/setup-node@v4
+        with: {node-version-file: .nvmrc}
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - run: npm run verify
+      - run: npx --no-install playwright-core install chromium --only-shell
+      - run: npm run test:browser

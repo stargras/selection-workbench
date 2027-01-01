@@ -1,0 +1,15 @@
+.local-panel { background: var(--card,white); border: 1px solid #dbe2e9; border-radius: 14px; padding:clamp(16px,3vw,30px); margin-bottom:18px; }
+.local-panel h2 {font-size:1.3rem;font-weight:650} .local-panel h3,.local-panel summary {font-weight:600}
+.local-actions button:focus-visible {outline:3px solid #2563a3;outline-offset:2px}
+.local-panel p,.local-panel label { margin: .55rem 0; line-height:1.55 } .local-panel summary { cursor:pointer; }
+.local-panel form,.local-actions {display:flex;align-items:end;flex-wrap:wrap;gap:12px;margin:12px 0}
+.local-panel label {display:grid;gap:4px} .local-panel input,.local-panel select {border:1px solid #aab8c4;border-radius:7px;padding:7px 10px;}
+.local-panel button:not([class]) {border:1px solid #aab8c4;border-radius:7px;padding:7px 13px;cursor:pointer;background:white}
+.local-panel code {overflow-wrap:anywhere}.local-panel output {display:block;white-space:pre-wrap}.local-panel small{color:#526578}
+.local-columns {display:flex;gap:.75rem;overflow-x:auto;margin:12px 0;max-width:100%}
+.local-columns section {min-width:14rem;max-height:19rem;overflow-y:auto;display:flex;flex-direction:column;align-items:stretch;gap:3px;padding:4px}
+.local-columns section button {text-align:left;white-space:normal;overflow-wrap:anywhere}
+.local-columns button[aria-pressed="true"] {background:#e6eefc;border-color:#3d64b4}
+.local-actions[aria-label="数据入口"] button[aria-pressed="true"] {background:#183b60;color:white;border-color:#183b60}
+.compass-online {border-top:1px solid #dbe2e9;padding-top:14px}.compass-online output {overflow-wrap:anywhere}
+.local-observations {background:#f2f6fa;padding:12px;border-radius:8px;margin:.7rem 0}.local-observations ol{display:grid;grid-template-columns:repeat(7,minmax(45px,1fr));overflow:auto}.local-observations li{display:grid;text-align:center;padding:.4rem;font-size:.8rem}.local-observations b{color:#2563a3}

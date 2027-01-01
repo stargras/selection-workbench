@@ -1,0 +1,16 @@
+name: 可复现的问题
+description: 使用虚构数据报告规则、集成或界面问题
+title: "[Bug] "
+body:
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: 操作与最小输入
+      description: 只附虚构样例。请勿粘贴店铺、客户、密钥、原始日志或真实业务导出。
+    validations: {required: true}
+  - type: textarea
+    id: result
+    attributes:
+      label: 期望 / 实际 / 可复验条件
+      description: 建议注明系统、Node 版本、统计窗口及是否配置模型。
+    validations: {required: true}

@@ -1,0 +1,236 @@
+{
+  "kind": "local-model-evaluation",
+  "startedAt": "2027-01-01T08:37:26.795Z",
+  "model": "qwen2.5vl:7b",
+  "source": "three frozen synthetic cases",
+  "operatorVotes": 0,
+  "cases": [
+    {
+      "id": "desk",
+      "question": "在不追加库存的前提下，下一步先验证哪件事？",
+      "facts": [
+        {
+          "ref": "P1",
+          "category": "收纳",
+          "comparisonGroup": "G1",
+          "window": "近7天",
+          "begin": "2026-12-01",
+          "end": "2026-12-07",
+          "facts": {
+            "product": "虚构桌面收纳盒",
+            "price": null,
+            "gmv": "100–200 元",
+            "qty": null,
+            "clicks": "40–60 次",
+            "rank": "1",
+            "rankChange": null,
+            "videos": null
+          }
+        },
+        {
+          "ref": "P2",
+          "category": "收纳",
+          "comparisonGroup": "G1",
+          "window": "近7天",
+          "begin": "2026-12-01",
+          "end": "2026-12-07",
+          "facts": {
+            "product": "虚构桌面挂架",
+            "price": null,
+            "gmv": "60–120 元",
+            "qty": null,
+            "clicks": "30–45 次",
+            "rank": "2",
+            "rankChange": null,
+            "videos": null
+          }
+        }
+      ],
+      "baseline": {
+        "decision": "虚构桌面收纳盒：入池来源：按规则浏览后人工勾选。 入池窗口：近7天；实际统计起止：2026-12-01 至 2026-12-07。 入池参考：近7天，按GMV降序；该品GMV为100–200 元，排序使用区间下界。\n虚构桌面挂架：入池来源：按规则浏览后人工勾选。 入池窗口：近7天；实际统计起止：2026-12-01 至 2026-12-07。 入池参考：近7天，按GMV降序；该品GMV为60–120 元，排序使用区间下界。",
+        "check": "P1 · 近7天 · 支付金额：100–200 元；件数：未提供。\nP2 · 近7天 · 支付金额：60–120 元；件数：未提供。",
+        "stop": "仅记录本次入池依据，不据一次观测推断趋势或自动补货。"
+      },
+      "rules": {
+        "scope": "固定虚构样例；仅一次滚动七日观测。",
+        "items": [
+          {
+            "name": "虚构桌面收纳盒",
+            "rules": [
+              "入池来源：按规则浏览后人工勾选。",
+              "入池窗口：近7天；实际统计起止：2026-12-01 至 2026-12-07。",
+              "入池参考：近7天，按GMV降序；该品GMV为100–200 元，排序使用区间下界。"
+            ]
+          },
+          {
+            "name": "虚构桌面挂架",
+            "rules": [
+              "入池来源：按规则浏览后人工勾选。",
+              "入池窗口：近7天；实际统计起止：2026-12-01 至 2026-12-07。",
+              "入池参考：近7天，按GMV降序；该品GMV为60–120 元，排序使用区间下界。"
+            ]
+          }
+        ]
+      },
+      "shortCard": {
+        "status": "accepted",
+        "value": {
+          "decision": "验证产品排名变化",
+          "check": "比较近7天内两款产品的排名变化",
+          "stop": "如果两款产品排名变化不显著，继续观察"
+        },
+        "durationMs": 8393,
+        "calls": 1
+      },
+      "productionReport": {
+        "status": "failed",
+        "reason": "本机模型网关 HTTP 502",
+        "durationMs": 80469,
+        "calls": 1
+      }
+    },
+    {
+      "id": "unknown",
+      "question": "能不能根据这次记录决定补货？不足时给出最低成本的下一步。",
+      "facts": [
+        {
+          "ref": "P1",
+          "category": "清洁",
+          "comparisonGroup": "G1",
+          "window": "近7天",
+          "begin": "2026-12-01",
+          "end": "2026-12-07",
+          "facts": {
+            "product": "虚构旅行洗漱袋",
+            "price": null,
+            "gmv": null,
+            "qty": null,
+            "clicks": null,
+            "rank": "1",
+            "rankChange": null,
+            "videos": null
+          }
+        }
+      ],
+      "baseline": {
+        "decision": "虚构旅行洗漱袋：入池来源：按规则浏览后人工勾选。 入池窗口：近7天；实际统计起止：2026-12-01 至 2026-12-07。 入池参考：近7天，按GMV降序；该指标缺数据，不能据此证明该品表现。",
+        "check": "P1 · 近7天 · 支付金额：未提供；件数：未提供。",
+        "stop": "仅记录本次入池依据，不据一次观测推断趋势或自动补货。"
+      },
+      "rules": {
+        "scope": "固定虚构样例；仅一次滚动七日观测。",
+        "items": [
+          {
+            "name": "虚构旅行洗漱袋",
+            "rules": [
+              "入池来源：按规则浏览后人工勾选。",
+              "入池窗口：近7天；实际统计起止：2026-12-01 至 2026-12-07。",
+              "入池参考：近7天，按GMV降序；该指标缺数据，不能据此证明该品表现。"
+            ]
+          }
+        ]
+      },
+      "shortCard": {
+        "status": "accepted",
+        "value": {
+          "decision": "不能判断",
+          "check": "查看近7天的销售数据和库存状况",
+          "stop": "如果数据不足或无明显趋势变化"
+        },
+        "durationMs": 5021,
+        "calls": 1
+      },
+      "productionReport": {
+        "status": "failed",
+        "reason": "AI 分析未覆盖全部主题，请重试。",
+        "durationMs": 73978,
+        "calls": 1
+      }
+    },
+    {
+      "id": "overlap",
+      "question": "两款区间重叠，现在能确定优先级吗？",
+      "facts": [
+        {
+          "ref": "P1",
+          "category": "厨房",
+          "comparisonGroup": "G1",
+          "window": "近7天",
+          "begin": "2026-12-01",
+          "end": "2026-12-07",
+          "facts": {
+            "product": "虚构厨房置物架",
+            "price": null,
+            "gmv": "90–180 元",
+            "qty": "3–7 件",
+            "clicks": null,
+            "rank": "1",
+            "rankChange": null,
+            "videos": null
+          }
+        },
+        {
+          "ref": "P2",
+          "category": "厨房",
+          "comparisonGroup": "G1",
+          "window": "近7天",
+          "begin": "2026-12-01",
+          "end": "2026-12-07",
+          "facts": {
+            "product": "虚构台面分隔架",
+            "price": null,
+            "gmv": "100–200 元",
+            "qty": "4–8 件",
+            "clicks": null,
+            "rank": "2",
+            "rankChange": null,
+            "videos": null
+          }
+        }
+      ],
+      "baseline": {
+        "decision": "虚构厨房置物架：入池来源：按规则浏览后人工勾选。 入池窗口：近7天；实际统计起止：2026-12-01 至 2026-12-07。 入池参考：近7天，按GMV降序；该品GMV为90–180 元，排序使用区间下界。\n虚构台面分隔架：入池来源：按规则浏览后人工勾选。 入池窗口：近7天；实际统计起止：2026-12-01 至 2026-12-07。 入池参考：近7天，按GMV降序；该品GMV为100–200 元，排序使用区间下界。",
+        "check": "P1 · 近7天 · 支付金额：90–180 元；件数：3–7 件。\nP2 · 近7天 · 支付金额：100–200 元；件数：4–8 件。",
+        "stop": "仅记录本次入池依据，不据一次观测推断趋势或自动补货。"
+      },
+      "rules": {
+        "scope": "固定虚构样例；仅一次滚动七日观测。",
+        "items": [
+          {
+            "name": "虚构厨房置物架",
+            "rules": [
+              "入池来源：按规则浏览后人工勾选。",
+              "入池窗口：近7天；实际统计起止：2026-12-01 至 2026-12-07。",
+              "入池参考：近7天，按GMV降序；该品GMV为90–180 元，排序使用区间下界。"
+            ]
+          },
+          {
+            "name": "虚构台面分隔架",
+            "rules": [
+              "入池来源：按规则浏览后人工勾选。",
+              "入池窗口：近7天；实际统计起止：2026-12-01 至 2026-12-07。",
+              "入池参考：近7天，按GMV降序；该品GMV为100–200 元，排序使用区间下界。"
+            ]
+          }
+        ]
+      },
+      "shortCard": {
+        "status": "accepted",
+        "value": {
+          "decision": "不能判断",
+          "check": "需更多数据支持",
+          "stop": "待更多数据更新"
+        },
+        "durationMs": 4248,
+        "calls": 1
+      },
+      "productionReport": {
+        "status": "failed",
+        "reason": "本机模型网关 HTTP 502",
+        "durationMs": 80154,
+        "calls": 1
+      }
+    }
+  ],
+  "modelDigest": "5ced39dfa4bac325dc183dd1e4febaa1c46b3ea28bce48896c8e69c1e79611cc"
+}

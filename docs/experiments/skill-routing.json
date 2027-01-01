@@ -1,0 +1,123 @@
+{
+  "version": 1,
+  "study": "selection-review route only",
+  "startedAt": "2027-01-01T10:10:26.246Z",
+  "model": "qwen2.5vl:7b",
+  "digest": "5ced39dfa4bac325dc183dd1e4febaa1c46b3ea28bce48896c8e69c1e79611cc",
+  "scope": {
+    "source": "example",
+    "categories": [
+      "收纳",
+      "清洁"
+    ],
+    "start": "2026-09",
+    "end": "2026-11"
+  },
+  "rows": [
+    {
+      "id": "values",
+      "question": "只列出指定范围各月的原始金额，不需要期间合计或比较。",
+      "repeat": 1,
+      "steps": [
+        "read"
+      ],
+      "skills": [
+        "category-observations"
+      ],
+      "completed": true,
+      "matched": true,
+      "observed": 5,
+      "relations": 0,
+      "elapsedMs": 4187
+    },
+    {
+      "id": "values",
+      "question": "只列出指定范围各月的原始金额，不需要期间合计或比较。",
+      "repeat": 2,
+      "steps": [
+        "read"
+      ],
+      "skills": [
+        "category-observations"
+      ],
+      "completed": true,
+      "matched": true,
+      "observed": 5,
+      "relations": 0,
+      "elapsedMs": 1270
+    },
+    {
+      "id": "values",
+      "question": "只列出指定范围各月的原始金额，不需要期间合计或比较。",
+      "repeat": 3,
+      "steps": [
+        "read"
+      ],
+      "skills": [
+        "category-observations"
+      ],
+      "completed": true,
+      "matched": true,
+      "observed": 5,
+      "relations": 0,
+      "elapsedMs": 1121
+    },
+    {
+      "id": "risk",
+      "question": "请先取出各月原值，再比较两个类目的变化并指出风险。",
+      "repeat": 1,
+      "steps": [
+        "read",
+        "compare"
+      ],
+      "skills": [
+        "category-observations",
+        "category-comparison"
+      ],
+      "completed": true,
+      "matched": true,
+      "observed": 5,
+      "relations": 7,
+      "elapsedMs": 1803
+    },
+    {
+      "id": "risk",
+      "question": "请先取出各月原值，再比较两个类目的变化并指出风险。",
+      "repeat": 2,
+      "steps": [
+        "read",
+        "compare"
+      ],
+      "skills": [
+        "category-observations",
+        "category-comparison"
+      ],
+      "completed": true,
+      "matched": true,
+      "observed": 5,
+      "relations": 7,
+      "elapsedMs": 1357
+    },
+    {
+      "id": "risk",
+      "question": "请先取出各月原值，再比较两个类目的变化并指出风险。",
+      "repeat": 3,
+      "steps": [
+        "read",
+        "compare"
+      ],
+      "skills": [
+        "category-observations",
+        "category-comparison"
+      ],
+      "completed": true,
+      "matched": true,
+      "observed": 5,
+      "relations": 7,
+      "elapsedMs": 1794
+    }
+  ],
+  "matched": 6,
+  "total": 6,
+  "operatorVotes": 0
+}

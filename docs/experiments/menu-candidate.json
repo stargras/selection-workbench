@@ -1,0 +1,78 @@
+{
+  "startedAt": "2027-01-01T08:57:35.890Z",
+  "model": "qwen2.5vl:7b",
+  "modelDigest": "5ced39dfa4bac325dc183dd1e4febaa1c46b3ea28bce48896c8e69c1e79611cc",
+  "operatorVotes": 0,
+  "source": "one new synthetic case; diagnostic only",
+  "kind": "reference-menu; not deployed",
+  "cases": [
+    {
+      "id": "cable",
+      "status": "failed",
+      "calls": [
+        {
+          "http": 201,
+          "durationMs": 28532
+        },
+        {
+          "http": 201,
+          "durationMs": 21227
+        },
+        {
+          "http": 201,
+          "durationMs": 21785
+        },
+        {
+          "http": 201,
+          "durationMs": 19876
+        },
+        {
+          "http": 201,
+          "durationMs": 22029
+        },
+        {
+          "http": 201,
+          "durationMs": 25382
+        }
+      ],
+      "anchors": [
+        {
+          "topic": "opportunity",
+          "references": [
+            "P1.product",
+            "P2.product"
+          ]
+        },
+        {
+          "topic": "audience",
+          "references": [
+            "P1.product",
+            "P2.product"
+          ]
+        },
+        {
+          "topic": "portfolio",
+          "references": [
+            "P1.product",
+            "P2.product"
+          ]
+        },
+        {
+          "topic": "countercase",
+          "references": [
+            "P1.product",
+            "P2.qty"
+          ]
+        },
+        {
+          "topic": "tests",
+          "references": [
+            "P1.product",
+            "P2.product"
+          ]
+        }
+      ],
+      "reason": "未交付本节两个独立观点"
+    }
+  ]
+}

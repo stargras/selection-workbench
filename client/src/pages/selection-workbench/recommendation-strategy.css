@@ -1,0 +1,247 @@
+/* Scoped styles for the first-screen health bar and saved strategies.
+   Only page-local classes; no global theme or template variables are changed. */
+.studio-frame .rec-health,
+.studio-frame .rec-strategy {
+  min-width: 0;
+  margin: 0 0 16px;
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--white);
+  color: var(--ink);
+  font-size: 14px;
+  box-shadow: var(--studio-shadow);
+}
+
+.studio-frame .rec-health-head,
+.studio-frame .rec-strategy-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+  margin-bottom: 8px;
+}
+
+.studio-frame .rec-health-head h2,
+.studio-frame .rec-strategy-head h2 {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  font-size: 18px;
+  font-weight: 680;
+  line-height: 1.35;
+}
+
+.studio-frame .rec-health-head h2 svg {
+  width: 16px;
+  height: 16px;
+  color: var(--studio-blue);
+}
+
+.studio-frame .rec-health-head-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.studio-frame .rec-health-flag {
+  padding: 2px 8px;
+  border: 1px solid #c9d8f6;
+  border-radius: 8px;
+  background: var(--studio-tint);
+  color: #204a97;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.studio-frame .rec-health[data-stale='true'] .rec-health-flag {
+  border-color: #e3c08a;
+  background: #fdf3e2;
+  color: #7a4a12;
+}
+
+.studio-frame .rec-health[data-stale='unknown'] .rec-health-flag {
+  border-color: #d3dae5;
+  background: #f4f6fa;
+  color: #4c5b70;
+}
+
+.studio-frame .rec-health-empty {
+  display: grid;
+  gap: 16px;
+  justify-items: start;
+  padding: 8px 0 0;
+}
+
+.studio-frame .rec-health-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 232px), 1fr));
+  gap: 8px 16px;
+  margin: 0;
+}
+
+.studio-frame .rec-health-grid > div {
+  min-width: 0;
+  padding: 8px 10px;
+  border: 1px solid #e4e9f1;
+  border-radius: 8px;
+  background: #fbfcfe;
+}
+
+.studio-frame .rec-health-grid dt {
+  margin-bottom: 4px;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.studio-frame .rec-health-grid dd {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+
+.studio-frame .rec-health-metrics dd {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 12px;
+  font-size: 12px;
+  color: #33465f;
+}
+
+.studio-frame .rec-health-warnings {
+  display: grid;
+  gap: 6px;
+  margin: 8px 0 0;
+  padding: 8px 10px;
+  list-style: none;
+  border: 1px solid #e3c08a;
+  border-radius: 8px;
+  background: #fdf6e8;
+  color: #774914;
+  font-size: 12px;
+}
+
+.studio-frame .rec-health-warnings li {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  line-height: 1.6;
+}
+
+.studio-frame .rec-health-warnings svg {
+  flex-shrink: 0;
+  width: 14px;
+  height: 14px;
+  margin-top: 2px;
+}
+
+.studio-frame .rec-strategy-head small {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.studio-frame .rec-strategy-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr));
+  gap: 8px 16px;
+}
+
+.studio-frame .rec-strategy-field,
+.studio-frame .rec-strategy-name,
+.studio-frame .rec-strategy-select {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+
+.studio-frame .rec-strategy-field label,
+.studio-frame .rec-strategy-name label,
+.studio-frame .rec-strategy-select label {
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.studio-frame .rec-strategy-field input,
+.studio-frame .rec-strategy-name input,
+.studio-frame .rec-strategy-select select {
+  min-height: 36px;
+  border: 1px solid #cbd5e2;
+  border-radius: 8px;
+  background: #fbfcfe;
+  color: var(--ink);
+  font-size: 14px;
+}
+
+.studio-frame .rec-strategy-field input:focus-visible,
+.studio-frame .rec-strategy-name input:focus-visible,
+.studio-frame .rec-strategy-select select:focus-visible {
+  outline: 2px solid var(--studio-blue);
+  outline-offset: 1px;
+}
+
+.studio-frame .rec-strategy-scope {
+  margin: 8px 0 0;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.65;
+}
+
+.studio-frame .rec-strategy-error {
+  margin: 8px 0 0;
+  padding: 6px 10px;
+  border-left: 2px solid #c2761b;
+  border-radius: 8px;
+  background: #fdf6e8;
+  color: #7a4a12;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.studio-frame .rec-strategy-save {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 8px 12px;
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+}
+
+.studio-frame .rec-strategy-save .rec-strategy-name {
+  flex: 1 1 200px;
+}
+
+.studio-frame .rec-strategy-save .rec-strategy-select {
+  flex: 0 1 220px;
+}
+
+.studio-frame .rec-strategy-notice {
+  margin: 8px 0 0;
+  color: #224477;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.studio-frame .rec-warning .rec-secondary {
+  margin-left: 8px;
+  min-height: 32px;
+  font-size: 12px;
+}
+
+@media (max-width: 640px) {
+  .studio-frame .rec-health,
+  .studio-frame .rec-strategy {
+    padding: 12px;
+  }
+
+  .studio-frame .rec-strategy-save .rec-strategy-name,
+  .studio-frame .rec-strategy-save .rec-strategy-select {
+    flex: 1 1 100%;
+  }
+}
